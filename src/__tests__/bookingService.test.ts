@@ -295,6 +295,16 @@ describe('createBookingFromInput', () => {
     expect(booking.gameSystem).toBe('Age of Sigmar');
   });
 
+  it('keeps the original owner when an admin edits another member\'s booking', () => {
+    const existingBooking = makeBooking({ memberId: 'user-2', memberName: 'Other User' });
+    const admin = makeUser({ id: 'admin-1', name: 'Admin User', isAdmin: true });
+    const booking = createBookingFromInput(makeInput({ gameSystem: 'Age of Sigmar' }), admin, existingBooking);
+
+    expect(booking.memberId).toBe('user-2');
+    expect(booking.memberName).toBe('Other User');
+    expect(booking.gameSystem).toBe('Age of Sigmar');
+  });
+
   it('sets terrainBoxId to null when no terrain selected', () => {
     const booking = createBookingFromInput(makeInput({ terrainBoxId: '' }), makeUser());
     expect(booking.terrainBoxId).toBeNull();

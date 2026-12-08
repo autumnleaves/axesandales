@@ -131,6 +131,8 @@ export function validateBooking(
 /**
  * Build a Booking object from validated input.
  * All fields are set to Firestore-safe values (no undefined).
+ * When editing, the booking keeps its original owner, so an admin editing
+ * another member's booking does not take it over.
  */
 export function createBookingFromInput(
   input: BookingInput,
@@ -143,8 +145,8 @@ export function createBookingFromInput(
     tableId: input.tableId,
     terrainBoxId: input.terrainBoxId || null,
     secondaryTerrainId: input.secondaryTerrainId || null,
-    memberName: user.name,
-    memberId: user.id,
+    memberName: editingBooking ? editingBooking.memberName : user.name,
+    memberId: editingBooking ? editingBooking.memberId : user.id,
     gameSystem: input.markedUnavailable ? 'Unavailable' : input.gameSystem,
     playerCount: input.markedUnavailable ? 0 : input.playerCount,
     taggedPlayerIds: input.markedUnavailable ? [] : input.taggedPlayerIds,
